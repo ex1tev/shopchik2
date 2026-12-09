@@ -2,6 +2,7 @@
 
 void Start()
 {
+	srand(time(NULL));
 	while (true)
 	{
 		if (Login())
@@ -92,7 +93,7 @@ void SuperAdminMenu()
 		}
 		else if (choose == L"2")
 		{
-			ShowStorage();
+			ShowStorage(); system("pause");
 		}
 		else if (choose == L"3" && sizeSt > 0)
 		{

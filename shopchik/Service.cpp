@@ -22,8 +22,8 @@ bool IsNumber(const std::wstring& str)
 			system("pause");
 			return false;
 		}
-		return true;
 	}
+	return true;
 }
 
 bool IsNotSame(const std::wstring& chooseName, std::wstring* nameArr, size_t nameArrSize)
@@ -35,5 +35,17 @@ bool IsNotSame(const std::wstring& chooseName, std::wstring* nameArr, size_t nam
 			return false;
 		}
 	}
-	return false;
+	return true;
+}
+
+int IsNotSame(const int& id, size_t* idArrCheck, size_t sizeArrCheck)
+{
+	for (size_t i = 0; i < sizeArrCheck; i++)
+	{
+		if (idArrCheck[i] - 1 == id)
+		{
+			return i;
+		}
+	}
+	return -1;
 }

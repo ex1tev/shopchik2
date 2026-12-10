@@ -8,12 +8,12 @@
 #include <cwctype>
 #include <unordered_set>
 
-
 void Getline(std::wstring& str);
 bool IsNumber(const std::wstring& str);
 bool IsNotSame(const std::wstring& chooseName, std::wstring* nameArr, size_t commonSize);
+int IsNotSame(const int& id, size_t* idArrCheck, size_t sizeArrCheck);
 
-inline void Err()
+__forceinline void Err()
 {
 	std::wcout << L"Некорректный ввод\n";
 	system("pause");
@@ -33,13 +33,12 @@ void ArrPushBack(ArrType*& arr, size_t size)
 {
 	size++;
 	ArrType* temp = new ArrType[size];
-
 	for (size_t i = 0; i < size - 1; i++)
 	{
 		temp[i] = arr[i];
 	}
 	std::swap(arr, temp);
-	delete[]temp;
+	delete[] temp;
 }
 
 template <class ArrType>
@@ -53,10 +52,10 @@ void ArrDeleteByIndex(ArrType*& arr, size_t size, size_t index)
 		{
 			j++;
 		}
-		temp[i] = arr[i];
+		temp[i] = arr[j];
 	}
 	std::swap(arr, temp);
-	delete[]temp;
+	delete[] temp;
 }
 
 #endif // !_SERVICE_HPP_
